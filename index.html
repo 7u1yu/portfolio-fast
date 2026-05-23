@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李浩言 · 设计作品集</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --surface-2: #262626;
+  --border: rgba(255,255,255,0.08);
+  --text: #fafafa;
+  --text-2: #a3a3a3;
+  --text-3: #737373;
+  --accent: #8b5cf6;
+  --accent-dim: rgba(139,92,246,0.12);
+  --blue: #3b82f6;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Hero */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 40px;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(139,92,246,0.2);
+  background: rgba(139,92,246,0.05);
+  color: #a78bfa;
+  font-size: 12px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.1s forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.2s forwards;
+}
+
+.hero p {
+  font-size: 16px;
+  color: var(--text-2);
+  max-width: 420px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.3s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.4s forwards;
+}
+
+.btn {
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn-primary:hover { background: #d4d4d4; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+
+/* Section */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-label {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Project Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  position: relative;
+  padding: 24px;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.project-card.type-webapp {
+  background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(139,92,246,0.04) 100%);
+  border-color: rgba(59,130,246,0.15);
+}
+.project-card.type-webapp:hover { border-color: rgba(59,130,246,0.3); }
+
+.project-card.type-macos {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(20,184,166,0.04) 100%);
+  border-color: rgba(16,185,129,0.15);
+}
+.project-card.type-macos:hover { border-color: rgba(16,185,129,0.3); }
+
+.project-card.type-concept {
+  background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(244,63,94,0.04) 100%);
+  border-color: rgba(245,158,11,0.15);
+}
+.project-card.type-concept:hover { border-color: rgba(245,158,11,0.3); }
+
+.card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: rgba(10,10,10,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-3);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  background: rgba(10,10,10,0.4);
+  color: var(--text-3);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Tech Stack Footer */
+.tech-footer {
+  border-top: 1px solid var(--border);
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.tech-footer .label {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tech-tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(38,38,38,0.5);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text-2);
+  transition: all 0.2s;
+  cursor: default;
+}
+.tech-tag:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  margin-top: 48px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.25s;
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal-body { padding: 32px; }
+
+.modal-header { margin-bottom: 28px; }
+
+.modal-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.modal-badge.type {
+  background: rgba(139,92,246,0.1);
+  color: #a78bfa;
+  border: 1px solid rgba(139,92,246,0.2);
+}
+
+.modal-badge.link {
+  background: rgba(16,185,129,0.1);
+  color: #34d399;
+  border: 1px solid rgba(16,185,129,0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-badge.link:hover { background: rgba(16,185,129,0.2); }
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.modal-section { margin-bottom: 28px; }
+
+.modal-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.modal-section p {
+  font-size: 14px;
+  color: #d4d4d4;
+  line-height: 1.7;
+}
+
+/* Process Steps */
+.process-list { display: flex; flex-direction: column; gap: 12px; }
+
+.process-step {
+  display: flex;
+  gap: 12px;
+}
+
+.step-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.step-content p {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 2px;
+  line-height: 1.6;
+}
+
+/* Insights */
+.insight-list { display: flex; flex-direction: column; gap: 8px; }
+
+.insight-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(38,38,38,0.3);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.insight-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(139,92,246,0.15);
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insight-item span {
+  font-size: 13px;
+  color: #d4d4d4;
+  line-height: 1.6;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(38,38,38,0.4);
+  color: var(--text-2);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.modal-close {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(38,38,38,0.4);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text-2);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+.modal-close:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero { min-height: 50vh; padding: 60px 20px 32px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 24px; }
+  .modal-title { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <span class="hero-badge">工业设计 × 前端开发 × AI</span>
+  <h1>李浩言</h1>
+  <p>产品设计师 / 前端开发者。<br>专注于 AI 驱动的设计工具、3D 交互和原生应用体验。</p>
+  <div class="hero-actions">
+    <a href="https://github.com/7u1yu" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+    <a href="https://haoyan-3d.surge.sh" target="_blank" rel="noopener" class="btn btn-outline">3D 配置器</a>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section">
+  <div class="section-header fade-in">
+    <span class="section-label">Projects</span>
+    <h2 class="section-title">设计项目</h2>
+  </div>
+  <div class="project-grid" id="projectGrid"></div>
+</section>
+
+<!-- Tech Stack -->
+<footer class="tech-footer">
+  <p class="label fade-in">Tech Stack</p>
+  <div class="tech-tags" id="techTags"></div>
+  <p class="footer-copy">Designed & Built by 李浩言 · 工业设计 × 前端开发</p>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    id: 'product-configurator',
+    title: '3D 产品配置器',
+    subtitle: '工业设计 × 前端开发 · 在线 3D 配置工具',
+    type: 'webapp',
+    badge: '核心项目',
+    overview: '为工业设计师打造的在线 3D 产品配置工具。支持 10 种家具产品、16 色 × 4 材质 × 每部件 2-3 种几何造型的自由配置，提供爆炸视图、线框模式、CMF 规格卡导出等专业功能。技术栈：React + TypeScript + Three.js (R3F) + Zustand + Tailwind CSS。',
+    link: 'https://haoyan-3d.surge.sh',
+    linkLabel: '在线体验 ↗',
+    process: [
+      { step: '01', title: '技术选型', desc: '对比了原生 Three.js、R3F 和模型加载方案，最终选择 R3F + 代码生成几何体的方案——零外部模型文件，全部 3D 模型通过 Three.js 几何体组装而成，获得完全的参数化控制能力' },
+      { step: '02', title: '产品拆解', desc: '将 10 种家具拆解为可配置的部件树（椅子=座面+椅腿+靠背+扶手），每个部件提供 2-3 种几何变体，建立产品、部件、变体的三级数据模型' },
+      { step: '03', title: 'CMF 系统', desc: '设计 Color-Material-Finish 配置系统：4 个调色板 × 4 种材质（哑光/缎面/亮光/金属），PBR 材质参数化，程序化纹理生成（木纹和拉丝金属通过 Canvas2D 实时生成）' },
+      { step: '04', title: '交互设计', desc: '桌面端侧边栏 + 移动端底部面板的响应式布局；键盘快捷键（Space/E/W/1-4）；视角预设和动画过渡；Undo/Redo 历史栈（50 步）；对比模式双视图' },
+      { step: '05', title: '专业功能', desc: '爆炸视图（部件沿法线方向位移）、线框模式、CMF 规格卡导出（Canvas API 合成截图+参数表格）、配置分享链接（Base64 编码状态）、保存/加载配置' }
+    ],
+    insights: [
+      '代码生成 3D 模型的参数化控制力远超导入外部模型——每个顶点都可以被程序精确操控',
+      'CMF 系统的 PBR 材质参数（roughness/metalness）可以让同一个几何体呈现完全不同的产品气质',
+      'Undo/Redo 对设计师工具来说是刚需——它解放了用户的探索勇气'
+    ],
+    tags: ['React', 'TypeScript', 'Three.js', 'R3F', 'Zustand', 'Framer Motion', 'Tailwind CSS', '工业设计']
+  },
+  {
+    id: 'ai-review',
+    title: 'AI 设计评审助手',
+    subtitle: 'AI × UX · 自动化设计评审工具',
+    type: 'webapp',
+    badge: 'AI 工具',
+    overview: '上传 UI 截图，AI 从布局与构图、色彩与视觉、排版与可读性、可用性与交互、无障碍性 5 个维度进行综合评审，输出评分报告和改进建议。内置 3 组 Demo 评审数据展示完整流程。',
+    link: 'https://haoyan-review.surge.sh',
+    linkLabel: '在线体验 ↗',
+    process: [
+      { step: '01', title: '需求发现', desc: '设计师在日常评审中需要反复检查相同的维度——对比度、字号、间距、交互状态。能否用 AI 自动化这个流程，让设计师专注于更高层次的创意决策？' },
+      { step: '02', title: '5 维评审框架', desc: '确定了 5 个评审维度：布局与构图、色彩与视觉、排版与可读性、可用性与交互、无障碍性。每个维度有独立的评分和具体的正/负/建议发现' },
+      { step: '03', title: '交互架构', desc: '设计了 Upload → Preview → Analyzing → Results → Error 五状态机，分析阶段用 5 步进度动画模拟 AI 工作流程，降低用户等待焦虑' },
+      { step: '04', title: '评分可视化', desc: 'SVG 评分环（0-100）配合颜色编码（绿≥80/黄≥70/红<70），每个维度的发现用颜色图标区分正面/负面/建议三类' },
+      { step: '05', title: 'Demo/Live 双模式', desc: 'Demo 模式内置 3 组评审数据（落地页/应用界面/数据看板）展示完整流程；Live 模式支持接入 Anthropic API 进行真实 AI 评审' }
+    ],
+    insights: [
+      '状态机是 SPA 工具类应用的最佳架构模式——每个状态有明确职责，状态切换有清晰规则',
+      'SVG 动画（stroke-dashoffset）的流畅感远超 CSS 进度条，适合展示分数类数据',
+      'Demo 模式是 AI 工具推广的关键——用户先看到完整效果，才愿意尝试真实 API 调用'
+    ],
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'AI 集成', 'UX 评审']
+  },
+  {
+    id: 'ai-persona',
+    title: 'AI 人设生成器',
+    subtitle: 'AI × UX Research · 用户画像自动生成',
+    type: 'webapp',
+    badge: 'AI 工具',
+    overview: '输入产品描述，AI 自动生成 3-4 个精细化的用户画像卡片，包括人口统计、目标、痛点、行为模式和使用场景。内置 3 组 Demo 数据展示完整输出格式。',
+    link: 'https://haoyan-persona.surge.sh',
+    linkLabel: '在线体验 ↗',
+    process: [
+      { step: '01', title: '用户研究', desc: '发现 UX 设计师在项目早期最大的痛点是"没有真实的用户数据"——画像构建依赖访谈和调研，周期长、成本高。AI 可以在早期提供方向性参考' },
+      { step: '02', title: '画像结构设计', desc: '定义了用户画像的 8 个核心要素：基本信息、代表性引言、人口统计、核心目标、痛点、行为特征、使用场景。每个要素对应特定的 UX 决策场景' },
+      { step: '03', title: '交互流程', desc: '4 状态机：Input（产品表单+标签）→ Generating（头像脉冲动画）→ Results（画像卡片网格+AI 洞察）→ Error。生成过程 3 秒内完成' },
+      { step: '04', title: '卡片信息架构', desc: '每张画像卡片包含：渐变头像（首字母）、角色标签、代表性引言、4 个统计指标、3 类列表（目标/痛点/行为）、2 个使用场景。信息密度高但通过分区保持可读性' },
+      { step: '05', title: 'AI 洞察设计', desc: '在画像卡片之上增加一层"综合分析"——AI 从多个画像中提炼跨用户群的共性和差异，给出产品策略建议' }
+    ],
+    insights: [
+      '用户画像是 UX 设计的"脚手架"——它不需要 100% 准确，但必须覆盖足够的多样性',
+      'Tag 输入是用户研究中常见的交互模式——回车添加+点击删除是对用户最友好的标签管理方式',
+      'AI 生成的画像应该是设计讨论的起点，而非终点——每个关键信息都应该有"人类确认"的断点'
+    ],
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'UX Research', 'AI 生成']
+  },
+  {
+    id: 'ai-moodboard',
+    title: 'AI 设计灵感板',
+    subtitle: '多模态 AI 创意工具 · 概念设计项目',
+    type: 'concept',
+    badge: '概念设计',
+    link: 'https://haoyan-moodboard.surge.sh',
+    linkLabel: '在线体验 ↗',
+    overview: '设计师在灵感收集时需要在多个平台间反复切换，手动整理 moodboard 效率很低。AI 设计灵感板通过多模态 AI，帮助设计师用自然语言描述设计意图，AI 自动生成视觉灵感并智能整理成灵感画布。',
+    process: [
+      { step: '01', title: '用户研究', desc: '访谈了 8 位工业设计/平面设计专业学生，发现灵感收集过程中三个核心痛点：平台碎片化、关键词搜索不精准、排版整理耗时' },
+      { step: '02', title: '需求定义', desc: '提炼出核心用户需求：① 支持文字描述生成视觉参考 ② 支持图片以图搜图 ③ 一键排版导出 moodboard ④ 保留人类主导权，AI 只是辅助' },
+      { step: '03', title: '信息架构', desc: '设计了"灵感画布"为核心的工作流：输入意图 → AI 生成候选 → 拖拽筛选排列 → 导出。AI 结果始终以网格平铺展示，不做自动合并，保留设计师的选择权' },
+      { step: '04', title: '提示词模板', desc: '设计了结构化提示词模板（风格/色彩/材质/情感），降低 AI 使用门槛，同时保留自由输入入口。标签式选择比填空式更符合设计思维' },
+      { step: '05', title: 'AI 能力设计', desc: '设计了三层 AI 能力：第一层语义理解（解析设计意图），第二层多模态生成（图+色板+材质），第三层智能排版（自动网格布局）。每层都有"人类确认"的断点' }
+    ],
+    insights: [
+      'AI 产品的 UX 核心是"可预期性"——用户必须能预测 AI 会输出什么，才不会焦虑',
+      '设计工具类 AI 应该是"增强"而非"替代"——保留用户的控制感是第一优先级',
+      '提示词模板是降低 AI 使用门槛的有效手段，但需要平衡"结构化"和"自由度"'
+    ],
+    tags: ['AI产品设计', '多模态交互', '人机协作', '概念设计', '用户研究', 'Figma原型']
+  },
+  {
+    id: 'quick-translate',
+    title: 'Quick Translate',
+    subtitle: 'macOS 原生翻译工具 · 完整 UX 设计案例',
+    type: 'macos',
+    badge: 'macOS App',
+    overview: 'Quick Translate 是一款 macOS 菜单栏翻译工具，支持选中文字后快捷键唤起气泡翻译。项目从实际需求出发——日常阅读论文/文档时频繁切换翻译工具效率很低，需要一个不打断阅读流程的轻量翻译方案。',
+    process: [
+      { step: '01', title: '场景分析', desc: '识别出两个核心场景：① 阅读场景——选中文字，快速查看翻译，不跳转应用 ② 主动查询场景——打开菜单栏面板，手动输入翻译' },
+      { step: '02', title: '信息架构', desc: '设计了"气泡浮窗"+"菜单栏面板"双模式。气泡浮窗用于快速查看（轻量、自动消失），面板用于深度使用（完整功能）。核心原则：不打断用户当前工作流' },
+      { step: '03', title: '交互设计', desc: '气泡浮窗出现在鼠标旁减少视线移动；快捷键 Option+T 单手可操作；语言切换用循环点击减少步骤。所有操作≤2步完成核心任务' },
+      { step: '04', title: '视觉设计', desc: '绿色系传达"高效、清新"的品牌感。气泡浮窗使用圆角+阴影构建层次，绿色竖线引导信息分区' },
+      { step: '05', title: '技术实现', desc: 'SwiftUI + AppKit 原生开发，Python googletrans 作为翻译后端。选择原生而非 Electron 是为了保证 macOS 菜单栏集成体验和低内存占用' }
+    ],
+    insights: [
+      '好的工具设计是"隐形"的——用户用完即走，不感知工具的存在',
+      '快捷键 + 气泡浮窗 = 最低认知负荷的快速查询模式',
+      '语言切换的交互值得打磨：循环点击比下拉菜单快，↔按钮适合明确意图的切换'
+    ],
+    tags: ['macOS', 'SwiftUI', 'AppKit', 'UX设计', '交互设计', '原生应用']
+  },
+  {
+    id: 'clipboard-history',
+    title: 'Clipboard History',
+    subtitle: 'macOS 菜单栏剪贴板工具 · 交互细节设计',
+    type: 'macos',
+    badge: 'macOS App',
+    overview: 'Clipboard History 是一款 macOS 菜单栏剪贴板管理工具，自动记录剪贴板历史，支持搜索、分类和快速粘贴。项目聚焦于"高频微小交互"的设计打磨——状态反馈、列表动画、搜索体验。',
+    process: [
+      { step: '01', title: '痛点发现', desc: '日常开发中频繁遇到"刚才复制的东西不见了"的困扰——macOS 原生剪贴板只能保存一条记录，历史管理是刚需' },
+      { step: '02', title: '交互架构', desc: '菜单栏常驻 + 快捷键弹出列表 + 键盘导航选择 + Enter 粘贴。所有操作在键盘上完成，无需离开写作流' },
+      { step: '03', title: '状态设计', desc: '设计了 6 种状态：空状态（引导）、加载中（骨架屏）、正常列表、搜索无结果（建议清空搜索）、已满（自动清理策略）、错误状态（优雅降级）' },
+      { step: '04', title: '信息架构', desc: '每条记录显示：内容预览（自动截断长文本）、来源应用图标、时间戳（智能显示：刚刚/分钟前/天前）、内容类型图标' },
+      { step: '05', title: '微交互打磨', desc: '新记录插入顶部动画、删除滑动左滑、搜索高亮匹配文字、粘贴成功反馈（短暂绿色闪烁）、搜索框自动聚焦' }
+    ],
+    insights: [
+      '高频工具（每天使用 50+ 次）的操作路径必须压缩到最短——每个多余步骤乘以使用频次都是巨大浪费',
+      '状态设计是工具类应用的"完整性"体现——覆盖所有边界状态让用户始终知道发生了什么',
+      '微交互（动画时长、缓动曲线、反馈延迟）直接影响用户对工具"精致度"的感知'
+    ],
+    tags: ['macOS', 'SwiftUI', '交互设计', '状态设计', '信息架构', '原生应用']
+  }
+];
+
+// Render project cards
+const grid = document.getElementById('projectGrid');
+projects.forEach((p, i) => {
+  const card = document.createElement('button');
+  card.className = `project-card type-${p.type} fade-in`;
+  card.style.transitionDelay = `${i * 60}ms`;
+  card.innerHTML = `
+    ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+    <div class="card-title">${p.title}</div>
+    <div class="card-subtitle">${p.subtitle}</div>
+    <div class="card-tags">${p.tags.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+  `;
+  card.addEventListener('click', () => openModal(p));
+  grid.appendChild(card);
+});
+
+// Render tech tags
+const allTags = [...new Set(projects.flatMap(p => p.tags))].sort();
+const techContainer = document.getElementById('techTags');
+allTags.forEach(t => {
+  const el = document.createElement('span');
+  el.className = 'tech-tag';
+  el.textContent = t;
+  techContainer.appendChild(el);
+});
+
+// Modal
+const overlay = document.getElementById('modalOverlay');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(p) {
+  modalBody.innerHTML = `
+    <div class="modal-header">
+      <div class="modal-badges">
+        ${p.badge ? `<span class="modal-badge type">${p.badge}</span>` : ''}
+        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="modal-badge link">${p.linkLabel || '在线体验'} ↗</a>` : ''}
+      </div>
+      <h2 class="modal-title">${p.title}</h2>
+      <p class="modal-subtitle">${p.subtitle}</p>
+    </div>
+    <div class="modal-section">
+      <h3 class="modal-section-title">项目概述</h3>
+      <p>${p.overview}</p>
+    </div>
+    <div class="modal-section">
+      <h3 class="modal-section-title">设计流程</h3>
+      <div class="process-list">
+        ${p.process.map(s => `
+          <div class="process-step">
+            <span class="step-num">${s.step}</span>
+            <div class="step-content">
+              <h4>${s.title}</h4>
+              <p>${s.desc}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="modal-section">
+      <h3 class="modal-section-title">核心洞察</h3>
+      <div class="insight-list">
+        ${p.insights.map((ins, i) => `
+          <div class="insight-item">
+            <span class="insight-num">${i + 1}</span>
+            <span>${ins}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="modal-tags">${p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}</div>
+    <button class="modal-close" onclick="closeModal()">关闭</button>
+  `;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', e => {
+  if (e.target === overlay) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
